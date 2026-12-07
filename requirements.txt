@@ -3,5 +3,6 @@ opencv-python-headless>=4.8,<5
 PyQt5>=5.15
 sounddevice>=0.4
 ultralytics>=8.3
-# Prefer headless OpenCV so PyQt5 is not broken by cv2 Qt plugins.
-# First Detect enable downloads yolo11n.pt (~5–6 MB) automatically.
+# Install torch/torchvision from the CPU wheel index via ./run.sh.
+# Default CUDA wheels pull Triton and can SIGSEGV when enabling YOLO on
+# machines without an NVIDIA GPU.

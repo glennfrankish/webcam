@@ -40,6 +40,8 @@ python3 -m venv .venv
 # Keep OpenCV headless so it does not fight PyQt5:
 .venv/bin/pip uninstall -y opencv-python 2>/dev/null || true
 .venv/bin/pip install 'opencv-python-headless>=4.8,<5'
+# CPU-only PyTorch (required without an NVIDIA GPU — CUDA wheels can SIGSEGV):
+.venv/bin/pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 .venv/bin/python -m app
 ```
 
@@ -136,6 +138,8 @@ webcam/
 | Symptom | What to try |
 |---------|-------------|
 | App aborts on start / Qt plugin errors | Ensure `opencv-python` is **not** installed in the venv; use `opencv-python-headless`. `./run.sh` removes stray `cv2/qt` plugins. |
+| Segmentation fault when enabling YOLO | CUDA PyTorch/Triton on a CPU-only machine. Re-run `./run.sh` (installs CPU torch) or: `.venv/bin/pip uninstall -y torch torchvision triton && .venv/bin/pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu` |
+| Segmentation fault at startup | Same OpenCV/Qt clash as above; also try `QT_QPA_PLATFORM=xcb ./run.sh`. |
 | No camera / open failed | Unplug other apps using the cam; check `v4l2-ctl --list-devices`; confirm you are in group `video`. |
 | Black preview at high res | Use **MJPG**, not YUYV. YUYV is only 640× on this camera. |
 | YOLO slow | Drop inference size to 320/480; use 720p preview; person-only filter. |
