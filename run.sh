@@ -43,9 +43,12 @@ PY
       || die "CPU torch install failed"
   fi
 
-  # ultralytics may pull opencv-python (Qt); force headless for PyQt5
-  "$pip" uninstall -y opencv-python >/dev/null 2>&1 || true
-  "$pip" install -q 'opencv-python-headless>=4.8,<5' \
+  # ultralytics may pull opencv-python (full Qt build). Uninstalling it can
+  # delete the shared cv2/ package and leave a broken namespace module behind.
+  # Always purge both builds, then force-reinstall headless only.
+  "$pip" uninstall -y opencv-python opencv-python-headless >/dev/null 2>&1 || true
+  rm -rf "$ROOT/.venv"/lib/python*/site-packages/cv2
+  "$pip" install -q --force-reinstall --no-cache-dir 'opencv-python-headless>=4.8,<5' \
     || die "opencv-python-headless install failed"
 
   # Strip any leftover OpenCV Qt plugins that shadow PyQt5
