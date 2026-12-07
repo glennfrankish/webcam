@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+captures/
+*.avi
+*.wav
+*.png
+*.jpg
+*.jpeg
+*.mp4
+*.pt
+*.onnx
+*.engine
+.pytest_cache/
+.ultralytics/
+runs/

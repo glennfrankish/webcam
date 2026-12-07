@@ -1,0 +1,7 @@
+numpy>=1.24
+opencv-python-headless>=4.8,<5
+PyQt5>=5.15
+sounddevice>=0.4
+ultralytics>=8.3
+# Prefer headless OpenCV so PyQt5 is not broken by cv2 Qt plugins.
+# First Detect enable downloads yolo11n.pt (~5–6 MB) automatically.
