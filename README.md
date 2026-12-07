@@ -143,6 +143,8 @@ webcam/
 
 | Symptom | Fix |
 |---------|-----|
+| `.venv` not created / pip fails | Often **disk full on `/`** (pip uses `/tmp` on root). Check `df -h / /home`. `./run.sh` now uses `$ROOT/.tmp` on `/home`. Free space or `rm -rf ~/.cache/pip`. |
+| `cv2` has no `VideoCapture` | Partial OpenCV install after a failed pip run. Re-run `./run.sh` after freeing disk. |
 | Qt plugin / startup crash | Use `opencv-python-headless`, not `opencv-python`. Prefer `./run.sh`. |
 | Segfault when enabling YOLO | Install CPU torch: `./run.sh`, or `pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu` after removing CUDA torch/triton. |
 | No camera / open failed | Close other apps using the cam; `v4l2-ctl --list-devices`; check `video` group. |
