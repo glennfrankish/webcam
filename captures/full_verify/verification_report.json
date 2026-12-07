@@ -1,0 +1,72 @@
+{
+  "started": "2026-12-07T18:21:05.163850",
+  "tests": [
+    {
+      "name": "camera_identity",
+      "ok": true,
+      "detail": "EMEET SmartCam C960 4K: EMEET S serial=A260904000307323 path=/dev/video0"
+    },
+    {
+      "name": "format_matrix",
+      "ok": true,
+      "detail": "12 modes"
+    },
+    {
+      "name": "v4l2_controls_present",
+      "ok": true,
+      "detail": "16 controls"
+    },
+    {
+      "name": "v4l2_control_rw",
+      "ok": true,
+      "detail": "brightness, anti-flicker, manual_focus=400, zoom, reset"
+    },
+    {
+      "name": "capture_1280x720_MJPG",
+      "ok": true,
+      "detail": "fps=31.4 frames=40 drops=0"
+    },
+    {
+      "name": "capture_1920x1080_MJPG",
+      "ok": true,
+      "detail": "fps=31.8 frames=40 drops=0"
+    },
+    {
+      "name": "capture_2560x1440_MJPG",
+      "ok": true,
+      "detail": "fps=28.1 frames=36 drops=0"
+    },
+    {
+      "name": "capture_3840x2160_MJPG",
+      "ok": true,
+      "detail": "fps=21.5 frames=27 drops=0"
+    },
+    {
+      "name": "capture_640x480_YUYV",
+      "ok": true,
+      "detail": "fps=31.3 frames=40 drops=0"
+    },
+    {
+      "name": "snapshot_and_record",
+      "ok": true,
+      "detail": "snap=snapshot_20261207_182117.png(3306827B) rec=recording_20261207_182117.avi(13205318B)"
+    },
+    {
+      "name": "mic_meter_and_wav",
+      "ok": true,
+      "detail": "EMEET SmartCam C960 4K: USB Audio (hw:2,0) peakL=0.683 peakR=0.683 wav=mic_test_20261207_182121.wav"
+    },
+    {
+      "name": "yolo_overlay",
+      "ok": true,
+      "detail": "infer=10 fps=2.98 lat=35ms objs=1 ['person'] file=yolo_overlay.png"
+    },
+    {
+      "name": "gui_preview_and_yolo",
+      "ok": true,
+      "detail": "gui preview+yolo ok infer=25 objs=2"
+    }
+  ],
+  "ok": true,
+  "finished": "2026-12-07T18:21:40.495216"
+}
