@@ -1,22 +1,68 @@
+# Python / local env
 .venv/
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# Runtime captures and media
+# App runtime outputs
 captures/
+
+# Images
 *.png
 *.jpg
 *.jpeg
-*.avi
-*.wav
-*.mp4
+*.gif
+*.bmp
+*.tif
+*.tiff
+*.webp
+*.heic
+*.svg
+*.ico
 
-# Weight/model artifacts
+# Audio
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+*.aac
+*.wma
+*.aiff
+
+# Video
+*.avi
+*.mp4
+*.mkv
+*.mov
+*.webm
+*.m4v
+*.wmv
+*.flv
+
+# ML weights / exports
 *.pt
+*.pth
 *.onnx
 *.engine
+*.tflite
+*.pb
+*.h5
+*.ckpt
 
-.pytest_cache/
+# Ultralytics / training clutter
 .ultralytics/
 runs/
+wandb/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
