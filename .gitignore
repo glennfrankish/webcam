@@ -3,10 +3,14 @@ __pycache__/
 *.pyc
 *.pyo
 
-# Runtime captures (keep committed verification set)
-captures/*
-!captures/full_verify/
-!captures/full_verify/**
+# Runtime captures and media
+captures/
+*.png
+*.jpg
+*.jpeg
+*.avi
+*.wav
+*.mp4
 
 # Weight/model artifacts
 *.pt
